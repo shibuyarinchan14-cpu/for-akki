@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Only For You, Akki 💖</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            text-align: center;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* 🔐 LOCK SCREEN */
+        #lockScreen {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, #ff4d6d, #ffafbd);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            color: white;
+        }
+
+        .lock-box {
+            background: rgba(255,255,255,0.15);
+            padding: 40px;
+            border-radius: 20px;
+            width: 300px;
+            backdrop-filter: blur(6px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        }
+
+        .lock-box h2 {
+            margin-bottom: 15px;
+        }
+
+        .lock-box p {
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+
+        .lock-box input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 25px;
+            border: none;
+            outline: none;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        .lock-box button {
+            margin-top: 20px;
+            padding: 12px 25px;
+            border-radius: 25px;
+            border: none;
+            background: white;
+            color: #ff4d6d;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .error {
+            margin-top: 15px;
+            color: #ffe3e3;
+            font-size: 14px;
+            display: none;
+        }
+
+        /* 🎂 CARD */
+        .card {
+            background: white;
+            max-width: 600px;
+            margin: 90px auto;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+            position: relative;
+            z-index: 2;
+            display: none;
+        }
+
+        h1 {
+            color: #ff4d6d;
+            font-size: 36px;
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        button.main-btn {
+            background-color: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 16px;
+            border-radius: 30px;
+            cursor: pointer;
+            margin-top: 25px;
+        }
+
+        .surprise {
+            display: none;
+            margin-top: 35px;
+        }
+
+        /* 📸 PHOTO */
+        .photo-wrapper {
+            margin: 30px auto;
+            padding: 15px;
+            background: linear-gradient(135deg, #ff4d6d, #ffc3a0);
+            border-radius: 25px;
+            width: fit-content;
+        }
+
+        .photo {
+            width: 260px;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+        }
+
+        footer {
+            margin-top: 35px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* 🎉 CONFETTI FALL */
+        .confetti {
+            position: fixed;
+            top: 0;
+            width: 10px;
+            height: 10px;
+            animation: fall linear infinite;
+            opacity: 0.85;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            from { transform: translateY(-10px) rotate(0deg); }
+            to { transform: translateY(100vh) rotate(360deg); }
+        }
+
+        /* 🖱️ CURSOR CONFETTI */
+        .cursor-confetti {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            pointer-events: none;
+            animation: pop 1s ease-out forwards;
+            z-index: 3;
+        }
+
+        @keyframes pop {
+            from { opacity: 1; transform: scale(1); }
+            to { opacity: 0; transform: scale(0) translateY(20px); }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- 🔐 LOCK SCREEN -->
+<div id="lockScreen">
+    <div class="lock-box">
+        <h2>💖 Only For You, Akki</h2>
+        <p>
+            If you can open this,<br>
+            it means you are someone very special to me.
+        </p>
+
+        <input type="password" id="password" placeholder="our secret word">
+        <button onclick="unlock()">Open My Heart 💌</button>
+
+        <div class="error" id="errorMsg">
+            That’s not our secret… 🥺
+        </div>
+    </div>
+</div>
+
+<!-- 🎵 MUSIC -->
+<audio id="music" loop>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- 🎂 MAIN CARD -->
+<div class="card" id="card">
+    <h1>🎉 Happy Birthday, Babe 🎂</h1>
+
+    <p>
+        Today is a very special day,<br>
+        because today <b>you</b> were born 💖<br>
+        and somehow, I’m incredibly grateful that you exist in my life.
+    </p>
+
+    <button class="main-btn" onclick="showSurprise()">
+        Click for a Surprise 💝
+    </button>
+
+    <div class="surprise" id="surprise">
+        <div class="photo-wrapper">
+            <img src="love.png" alt="Us" class="photo">
+        </div>
+
+        <p>
+            I hope this year brings you happiness,<br>
+            good health, and everything your heart dreams of ✨<br>
+            Thank you for being you, Akki.
+        </p>
+    </div>
+
+    <footer>
+        With all my love,<br>
+        — Sena 💙
+    </footer>
+</div>
+
+<script>
+    const SECRET_CODE = "akkiandsena"; // 🔑 CHANGE THIS
+
+    function unlock() {
+        const input = document.getElementById("password").value;
+        const error = document.getElementById("errorMsg");
+
+        if (input === SECRET_CODE) {
+            document.getElementById("lockScreen").style.display = "none";
+            document.getElementById("card").style.display = "block";
+        } else {
+            error.style.display = "block";
+        }
+    }
+
+    function showSurprise() {
+        document.getElementById("surprise").style.display = "block";
+        document.getElementById("music").play();
+        createConfetti();
+    }
+
+    function createConfetti() {
+        for (let i = 0; i < 70; i++) {
+            const c = document.createElement("div");
+            c.className = "confetti";
+
+            c.style.left = Math.random() < 0.5
+                ? Math.random() * 200 + "px"
+                : "calc(100vw - " + Math.random() * 200 + "px)";
+
+            c.style.backgroundColor =
+                ["#ff4d6d", "#ffd166", "#4dabf7", "#51cf66"]
+                [Math.floor(Math.random() * 4)];
+
+            c.style.animationDuration =
+                (Math.random() * 3 + 2) + "s";
+
+            document.body.appendChild(c);
+        }
+    }
+
+    document.addEventListener("mousemove", e => {
+        const c = document.createElement("div");
+        c.className = "cursor-confetti";
+
+        c.style.left = e.clientX + "px";
+        c.style.top = e.clientY + "px";
+
+        c.style.backgroundColor =
+            ["#ff4d6d", "#ffd166", "#4dabf7"]
+            [Math.floor(Math.random() * 3)];
+
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 1000);
+    });
+</script>
+
+</body>
+</html>
